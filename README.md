@@ -4,22 +4,11 @@
 
 I build AI applications and backend services in **Go and Python**. I also work across the stack, from a PostgreSQL schema to the React screen or Flutter app that people use.
 
-## A small Go problem I like
+## What I work on
 
-A client stops reading. A producer keeps sending. What happens to the goroutine waiting on a full channel?
-
-```go
-func send[T any](ctx context.Context, out chan<- T, value T) error {
-	select {
-	case out <- value:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
-}
-```
-
-A bigger buffer just postpones the problem. With this helper, the caller can cancel a blocked send when the reader leaves. One subtle detail is that if both cases are ready, **either can win**. Cancellation gives the sender a way out, but it doesn’t guarantee that the last value won’t be sent.
+- **AI agents** — Connecting models to tools and building workflows that carry context across steps.
+- **Distributed systems** — Designing APIs, streaming responses and handling partial failures across services.
+- **Cloud platforms** — Deploying containerized applications and managing how services access cloud resources.
 
 ## Selected projects
 
